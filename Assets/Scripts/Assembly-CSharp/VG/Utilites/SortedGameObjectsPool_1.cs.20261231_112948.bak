@@ -1,0 +1,119 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace VG.Utilites
+{
+	public class SortedGameObjectsPool<T> : BaseGameObjectsPool<T, List<T>> where T : Component
+	{
+		private Action _sort;
+
+		public int SiblingIndexOffset { get; set; }
+
+		public T this[int index]
+		{
+			get
+			{
+				long bits = 0L;
+				_ = _active[index];
+				return __Rewind.Reference<T>(bits);
+			}
+		}
+
+		public SortedGameObjectsPool(T prefab, int initSize = 0, int maxSize = 2147483647)
+			: base(prefab, initSize, maxSize)
+		{
+		}
+
+		public void PutAt(int index)
+		{
+			__Rewind.Note("1 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on");
+			long bits = 0L;
+			if (index >= 0)
+			{
+				List<T> active = _active;
+				if (active.Count > index)
+				{
+					_ = active[index];
+					_active.RemoveAt(index);
+					__Rewind.Opaque<Component>("__receiver(local1)").gameObject.SetActive(value: false);
+					_disabled.Enqueue(__Rewind.Reference<T>(bits));
+					return;
+				}
+			}
+			ArgumentOutOfRangeException ex = new ArgumentOutOfRangeException();
+			throw ex;
+		}
+
+		public void SetSorting<TValue>(Func<T, TValue> selector, bool isDescending = false)
+		{
+			if (selector != null)
+			{
+				Action sort = () =>
+				{
+					__Rewind.Note("1 part(s) of this method were not recovered: call to unidentified native function 0xA9C708");
+					SortedGameObjectsPool<T> sortedGameObjectsPool = this;
+					IOrderedEnumerable<T> source;
+					if (isDescending)
+					{
+						IOrderedEnumerable<T> orderedEnumerable = sortedGameObjectsPool._active.OrderByDescending(selector);
+						source = orderedEnumerable;
+					}
+					else
+					{
+						IOrderedEnumerable<T> orderedEnumerable2 = sortedGameObjectsPool._active.OrderBy(selector);
+						source = orderedEnumerable2;
+					}
+					T[] collection = source.ToArray();
+					List<T> active = _active;
+					active._version++;
+					long num = __Rewind.Opaque<long>("__native_0xA9C708(&RuntimeHelpers.IsReferenceOrContainsReferences, 0d, 0L, 0d, 0L, 0d, 0L, 0d)");
+					if (((int)num & 1) != 0)
+					{
+						int count = active.Count;
+						active._size = 0;
+						if (count >= 1)
+						{
+							Array.Clear(active._items, 0, count);
+						}
+					}
+					else
+					{
+						active._size = 0;
+					}
+					_active.AddRange(collection);
+				};
+				_sort = sort;
+				Sort();
+			}
+			else
+			{
+				_sort = null;
+			}
+		}
+
+		public void Sort()
+		{
+			__Rewind.Note("1 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on");
+			long num = 0L;
+			Action sort = _sort;
+			if (sort != null)
+			{
+				sort();
+				List<T> active = _active;
+				for (int i = 0; active.Count > i; i++)
+				{
+					_ = active[i];
+					__Rewind.Opaque<Component>("__receiver(local4)").transform.SetSiblingIndex(i + SiblingIndexOffset);
+					active = _active;
+				}
+			}
+		}
+
+		protected sealed override void AfterGet()
+		{
+			Sort();
+		}
+	}
+}

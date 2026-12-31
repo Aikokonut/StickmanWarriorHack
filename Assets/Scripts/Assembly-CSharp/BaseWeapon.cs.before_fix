@@ -1,0 +1,599 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+[AddComponentMenu("")]
+public abstract class BaseWeapon : MonoBehaviour
+{
+	[CompilerGenerated]
+	private sealed class RewindIterator_EnableCollisionCoroutine_42 : IEnumerator<object>, IEnumerator, IDisposable
+	{
+		private int rewind_state_1;
+
+		private object rewind_current_2;
+
+		public float delay;
+
+		public Collider col1;
+
+		public Collider col2;
+
+		object IEnumerator<object>.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return rewind_current_2;
+			}
+		}
+
+		object IEnumerator.Current
+		{
+			[DebuggerHidden]
+			get
+			{
+				return rewind_current_2;
+			}
+		}
+
+		[DebuggerHidden]
+		public RewindIterator_EnableCollisionCoroutine_42(int rewind_state_1)
+		{
+			this.rewind_state_1 = rewind_state_1;
+		}
+
+		[DebuggerHidden]
+		void IDisposable.Dispose()
+		{
+		}
+
+		private bool MoveNext()
+		{
+			int num = rewind_state_1;
+			switch (num)
+			{
+			case 1:
+			{
+				Collider collider = col2;
+				rewind_state_1 = -1;
+				Collider collider2 = col1;
+				collider.enabled = true;
+				collider2.enabled = true;
+				Physics.IgnoreCollision(col1, col2, ignore: false);
+				break;
+			}
+			case 0:
+			{
+				float seconds = delay;
+				rewind_state_1 = -1;
+				WaitForSeconds waitForSeconds = new WaitForSeconds(seconds);
+				rewind_current_2 = waitForSeconds;
+				rewind_state_1 = 1;
+				break;
+			}
+			}
+			return num == 0;
+		}
+
+		bool IEnumerator.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			return this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		void IEnumerator.Reset()
+		{
+			NotSupportedException ex = new NotSupportedException();
+			throw ex;
+		}
+	}
+
+	private HingeJoint _joint;
+
+	private float _startTime;
+
+	protected readonly List<Transform> _parts = new List<Transform>();
+
+	public string WeaponName;
+
+	public bool IsMetallic;
+
+	public bool IsDeadly;
+
+	public float BlowMultiplier = 1f;
+
+	public float EnemyBlowMultiplier = 1f;
+
+	public float DamageMultiplier = 1f;
+
+	public int AdditionalDamage;
+
+	public bool CanHitAnyPart;
+
+	public string[] ExceptedParts;
+
+	public bool CanBeReleased = true;
+
+	public Stickman Stickman { get; protected set; }
+
+	public Game Game { get; protected set; }
+
+	public Rigidbody WeaponBodyToSet { get; protected set; }
+
+	public int Id { get; private set; }
+
+	protected virtual void Awake()
+	{
+		Game = UnityEngine.Object.FindObjectOfType<Game>();
+		float time = Time.time;
+		List<Transform> parts = _parts;
+		_startTime = time;
+		parts.Add(transform);
+		Id = GetInstanceID();
+	}
+
+	protected virtual void Update()
+	{
+		if (!(Stickman != null) && !(Time.time - _startTime < 15f))
+		{
+			UnityEngine.Object.Destroy(gameObject);
+		}
+	}
+
+	public virtual void SetToStickman(Stickman stickman, StickmanPart part)
+	{
+		__Rewind.Note("2 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on");
+		long bits = 0L;
+		JointSpring spring = default;
+		if (stickman == null || stickman.CurrentHealth < 1 || !stickman.CanHoldWeapon)
+		{
+			return;
+		}
+		Transform parent = stickman.WeaponLTransform.parent;
+		ref Transform reference = ref __Rewind.Unset<Transform>.Value;
+		ref BaseWeapon reference2 = ref __Rewind.Unset<BaseWeapon>.Value;
+		if (parent == part.transform && stickman.WeaponL == null)
+		{
+			reference = ref stickman.<WeaponLTransform>k__BackingField;
+			reference2 = ref stickman.<WeaponL>k__BackingField;
+			goto IL_00d6;
+		}
+		Transform parent2 = stickman.WeaponRTransform.parent;
+		Transform transform;
+		if (parent2 == part.transform)
+		{
+			if (stickman.WeaponR == null)
+			{
+				reference = ref stickman.<WeaponRTransform>k__BackingField;
+				reference2 = ref stickman.<WeaponR>k__BackingField;
+				goto IL_00d6;
+			}
+			transform = null;
+		}
+		else
+		{
+			transform = null;
+		}
+		goto IL_00e5;
+		IL_00e5:
+		if (!(transform == null))
+		{
+			Stickman = stickman;
+			Transform transform2 = WeaponBodyToSet.transform;
+			Vector3 position = transform.position;
+			transform2.position = position;
+			Transform transform3 = WeaponBodyToSet.transform;
+			Quaternion rotation = transform.rotation;
+			transform3.rotation = rotation;
+			_joint = WeaponBodyToSet.gameObject.AddComponent<HingeJoint>();
+			HingeJoint joint = _joint;
+			part.GetComponent<Rigidbody>();
+			joint.connectedBody = __Rewind.Reference<Rigidbody>(bits);
+			_joint.anchor = Vector3.zero;
+			_joint.axis = Vector3.forward;
+			_joint.useLimits = true;
+			HingeJoint joint2 = _joint;
+			JointLimits limits = new JointLimits
+			{
+				min = -5f,
+				max = 5f,
+				bounciness = 0.5f
+			};
+			joint2.limits = limits;
+			_joint.useSpring = true;
+			HingeJoint joint3 = _joint;
+			part.GetComponent<HingeJoint>();
+			JointSpring spring2 = __Rewind.Opaque<HingeJoint>("__receiver(local13)").spring;
+			part.GetComponent<HingeJoint>();
+			spring.spring = __Rewind.Opaque<HingeJoint>("__receiver(local13)").spring.spring;
+			spring.damper = spring2.damper;
+			spring.targetPosition = 0f;
+			joint3.spring = spring;
+			_joint.enablePreprocessing = false;
+		}
+		return;
+		IL_00d6:
+		transform = reference;
+		reference2 = this;
+		goto IL_00e5;
+	}
+
+	public virtual void Release()
+	{
+		Stickman = null;
+		UnityEngine.Object.Destroy(_joint);
+		_startTime = Time.time;
+	}
+
+	public virtual void PrepareToReplay()
+	{
+		__Rewind.Note("3 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on");
+		long bits = 0L;
+		_startTime = 3.4028235E+38f;
+		UnityEngine.Object.Destroy(_joint);
+		GetComponent<Rigidbody>();
+		UnityEngine.Object.Destroy(__Rewind.Reference<UnityEngine.Object>(bits));
+		Collider[] components = GetComponents<Collider>();
+		if (components != null && components.Length >= 1)
+		{
+			long num = 0L;
+			while (true)
+			{
+				UnityEngine.Object.Destroy(components[num]);
+				long num2 = num + 1L;
+				if (num2 >= components.Length)
+				{
+					break;
+				}
+				num = num2;
+			}
+		}
+		Transform transform = this.transform;
+		Transform transform2 = transform;
+		int num3 = 0;
+		while (transform2.childCount > num3)
+		{
+			this.transform.GetChild(num3).GetComponent<StickmanPart>();
+			if (!(__Rewind.Reference<UnityEngine.Object>(bits) == null))
+			{
+				__Rewind.Opaque<Component>("__receiver(local3)").GetComponent<HingeJoint>();
+				UnityEngine.Object.Destroy(__Rewind.Reference<UnityEngine.Object>(bits));
+				__Rewind.Opaque<Component>("__receiver(local3)").GetComponent<Rigidbody>();
+				UnityEngine.Object.Destroy(__Rewind.Reference<UnityEngine.Object>(bits));
+				__Rewind.Opaque<Component>("__receiver(local3)").GetComponent<Collider>();
+				UnityEngine.Object.Destroy(__Rewind.Reference<UnityEngine.Object>(bits));
+			}
+			num3++;
+			Transform transform3 = this.transform;
+			transform2 = transform3;
+		}
+	}
+
+	public virtual IEnumerable<WeaponPose> GetPoses()
+	{
+		//IL_004f: Expected I4, but got I8
+		//IL_0075: Expected I4, but got I8
+		__Rewind.Note("2 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on");
+		long num = 0L;
+		WeaponPose[] array = new WeaponPose[_parts.Count];
+		if (array.Length >= 1)
+		{
+			long num2 = 0L;
+			while (true)
+			{
+				WeaponPose weaponPose = new WeaponPose();
+				_ = _parts[(int)num2];
+				Vector3 position = __Rewind.Opaque<Transform>("__receiver(local3)").position;
+				weaponPose.Position = position;
+				_ = _parts[(int)num2];
+				Quaternion rotation = __Rewind.Opaque<Transform>("__receiver(local3)").rotation;
+				weaponPose.Rotation = rotation;
+				array[num2] = weaponPose;
+				long num3 = num2 + 1L;
+				if (num3 >= array.Length)
+				{
+					break;
+				}
+				num2 = num3;
+			}
+		}
+		return array;
+	}
+
+	public virtual object GetAdditionalPose()
+	{
+		return null;
+	}
+
+	public unsafe virtual void SetPoses(List<WeaponPose> startPoses, List<WeaponPose> endPoses, float time)
+	{
+		__Rewind.Note("14 part(s) of this method were not recovered: load: address without a typed base; an instance method called on an object of a type it cannot be called on");
+		long num = 0L;
+		Quaternion a = default;
+		Quaternion b = default;
+		Vector3 position = default;
+		List<Transform> parts = _parts;
+		float num2;
+		if (time < 0f)
+		{
+			num2 = 0f;
+		}
+		else
+		{
+			num2 = ((!(1f < time)) ? time : 1f);
+		}
+		for (int i = 0; parts.Count > i; i++)
+		{
+			_ = parts[i];
+			_ = startPoses[i];
+			int num3 = __Rewind.Opaque<int>("__load4((local8 + 28L))");
+			int num4 = __Rewind.Opaque<int>("__load4((local8 + 32L))");
+			int num5 = __Rewind.Opaque<int>("__load4((local8 + 36L))");
+			int num6 = __Rewind.Opaque<int>("__load4((local8 + 40L))");
+			_ = endPoses[i];
+			a.x = *(float*)(&num3);
+			a.y = *(float*)(&num4);
+			a.z = *(float*)(&num5);
+			a.w = *(float*)(&num6);
+			int num7 = __Rewind.Opaque<int>("__load4((local8 + 28L))");
+			b.x = *(float*)(&num7);
+			int num8 = __Rewind.Opaque<int>("__load4((local8 + 32L))");
+			b.y = *(float*)(&num8);
+			int num9 = __Rewind.Opaque<int>("__load4((local8 + 36L))");
+			b.z = *(float*)(&num9);
+			int num10 = __Rewind.Opaque<int>("__load4((local8 + 40L))");
+			b.w = *(float*)(&num10);
+			Quaternion rotation = Quaternion.Lerp(a, b, time);
+			__Rewind.Opaque<Transform>("__receiver(local8)").rotation = rotation;
+			_ = _parts[i];
+			_ = startPoses[i];
+			long num11 = __Rewind.Opaque<long>("__load8((local8 + 16L))");
+			int num12 = (int)num11;
+			int num13 = (int)(num11 >>> 32);
+			int num14 = __Rewind.Opaque<int>("__load4((local8 + 24L))");
+			_ = endPoses[i];
+			long num15 = __Rewind.Opaque<long>("__load8((local8 + 16L))");
+			float num16 = *(float*)(&num12);
+			int num17 = (int)num15;
+			position.x = num16 + (*(float*)(&num17) - *(float*)(&num12)) * num2;
+			float num18 = *(float*)(&num13);
+			int num19 = (int)(num15 >>> 32);
+			position.y = num18 + (*(float*)(&num19) - *(float*)(&num13)) * num2;
+			float num20 = *(float*)(&num14);
+			int num21 = __Rewind.Opaque<int>("__load4((local8 + 24L))");
+			position.z = num20 + num2 * (*(float*)(&num21) - *(float*)(&num14));
+			__Rewind.Opaque<Transform>("__receiver(local8)").position = position;
+			parts = _parts;
+		}
+	}
+
+	public virtual void SetAdditionalPose(object startPose, object endPose, float time)
+	{
+	}
+
+	protected void Process(Collision collision, Rigidbody weaponBody)
+	{
+		__Rewind.Note("28 part(s) of this method were not recovered: load: address without a typed base; an instance method called on an object of a type it cannot be called on");
+		long bits = 0L;
+		collision.gameObject.GetComponent<StickmanPart>();
+		if (__Rewind.Reference<UnityEngine.Object>(bits) == null)
+		{
+			return;
+		}
+		if (Stickman == null)
+		{
+			SetToStickman(__Rewind.Opaque<Stickman>("__load8((local103 + 152L))"), __Rewind.Reference<StickmanPart>(bits));
+			return;
+		}
+		Stickman stickman = Stickman;
+		if (stickman.CurrentHealth < 1 || __Rewind.Opaque<UnityEngine.Object>("__load8((local103 + 152L))") == stickman)
+		{
+			return;
+		}
+		long num = __Rewind.Opaque<long>("__load8((local103 + 152L))");
+		if (__Rewind.Opaque<int>("__load4((t105 + 284L))") < 1 || Stickman.IsPlayer == (__Rewind.Opaque<byte>("__load1((t105 + 68L))") != 0))
+		{
+			return;
+		}
+		Vector3 point = collision.contacts[0].point;
+		if (__Rewind.Opaque<byte>("__load1((local103 + 60L))") != 0 || __Rewind.Opaque<byte>("__load1((local103 + 61L))") != 0)
+		{
+			if (0f < BlowMultiplier)
+			{
+				Vector3 position = weaponBody.position;
+				Vector3 normalized = new Vector3(position.x - point.x, position.y - point.y, position.z - point.z).normalized;
+				Game game = Game;
+				float blowForce = game.BlowForce;
+				float blowMultiplier = BlowMultiplier;
+				Vector2 force = new Vector2(normalized.x * blowForce * blowMultiplier, normalized.y * blowForce * blowMultiplier);
+				Vector2 position2 = new Vector2(point.x, point.y);
+				AddForce(weaponBody, force, position2, game.BlowTime);
+			}
+			__Rewind.Opaque<Component>("__receiver(local103)").GetComponent<Rigidbody>();
+			Vector3 position3 = __Rewind.Opaque<Rigidbody>("__receiver(local103)").position;
+			Vector3 normalized2 = new Vector3(position3.x - point.x, position3.y - point.y, position3.z - point.z).normalized;
+			Game game2 = Game;
+			float blowForce2 = game2.BlowForce;
+			float enemyBlowMultiplier = EnemyBlowMultiplier;
+			Vector2 force2 = new Vector2(normalized2.x * blowForce2 * enemyBlowMultiplier, normalized2.y * blowForce2 * enemyBlowMultiplier);
+			Vector2 position4 = new Vector2(point.x, point.y);
+			__Rewind.Opaque<StickmanPart>("__receiver(local103)").StartForce(force2, position4, game2.BlowTime);
+		}
+		string[] exceptedParts = ExceptedParts;
+		uint num2 = ((exceptedParts != null) ? ((uint)(~Array.IndexOf(exceptedParts, __Rewind.Opaque<UnityEngine.Object>("__receiver(local103)").name)) >> 31) : 0u);
+		byte twice;
+		if (__Rewind.Opaque<byte>("__load1((local103 + 61L))") == 0 && (((!CanHitAnyPart) ? 1 : num2) & 1) != 0)
+		{
+			if (__Rewind.Opaque<byte>("__load1((local103 + 60L))") != 0)
+			{
+				Game game3 = Game;
+				Vector3 point2 = collision.contacts[0].point;
+				Vector2 position5 = new Vector2(point2.x, point2.y);
+				game3.CreateBlockParticles(position5);
+				Game.PlayBlockSound();
+				twice = 0;
+				goto IL_064a;
+			}
+			return;
+		}
+		int num3;
+		if (IsDeadly)
+		{
+			num3 = __Rewind.Opaque<int>("__load4((__load8((local103 + 152L)) + 284L))");
+		}
+		else
+		{
+			Stickman stickman2 = Stickman;
+			float damageMultiplier = DamageMultiplier;
+			num3 = AdditionalDamage + Mathf.RoundToInt(damageMultiplier * (float)stickman2.Damage);
+		}
+		int damage = num3;
+		float num4 = Stickman.CriticalChance;
+		float num5 = UnityEngine.Random.value * 100f;
+		if (num5 <= num4)
+		{
+			damage = num3 << 1;
+		}
+		int num6 = __Rewind.Opaque<int>("__load4((__load8((local103 + 152L)) + 284L))");
+		bool flag = num6 < 1;
+		if (num6 > 0)
+		{
+			Game game4 = Game;
+			if (IsMetallic)
+			{
+				game4.PlaySwordSound();
+			}
+			else
+			{
+				game4.PlayHitSound();
+			}
+		}
+		else
+		{
+			Game.PlayDeathSound();
+		}
+		string empty = string.Empty;
+		string text;
+		if (__Rewind.Opaque<UnityEngine.Object>("__receiver(local103)").name.Contains("Head"))
+		{
+			text = "Head";
+		}
+		else
+		{
+			string text2;
+			if (!__Rewind.Opaque<UnityEngine.Object>("__receiver(local103)").name.Contains("Arm"))
+			{
+				if (!__Rewind.Opaque<UnityEngine.Object>("__receiver(local103)").name.Contains("Leg"))
+				{
+					text = ((!__Rewind.Opaque<UnityEngine.Object>("__receiver(local103)").name.Contains("Spine")) ? empty : "Body");
+					goto IL_04b4;
+				}
+				text2 = "Leg";
+			}
+			else
+			{
+				text2 = "Arm";
+			}
+			text = text2;
+		}
+		goto IL_04b4;
+		IL_0549:
+		float g;
+		float b;
+		Color color = new Color(1f, g, b);
+		Vector2 position6 = new Vector2(point.x, point.y);
+		Game game5;
+		string text3;
+		game5.CreateText(text3, color, position6);
+		float stunTime;
+		if (text == "Head")
+		{
+			__Rewind.Opaque<Stickman>("__receiver(__load8((local103 + 152L)))").ReleaseWeapons();
+			stunTime = ((!(50f < collision.relativeVelocity.magnitude)) ? 0f : Stickman.StunningTime);
+		}
+		else
+		{
+			stunTime = 0f;
+		}
+		Game game6 = Game;
+		Vector3 point3 = collision.contacts[0].point;
+		Vector2 position7 = new Vector2(point3.x, point3.y);
+		game6.CreateHitParticles(position7, !IsMetallic);
+		__Rewind.Opaque<Stickman>("__receiver(__load8((local103 + 152L)))").Hit(damage, stunTime);
+		__Rewind.Opaque<StickmanPart>("__receiver(local103)").Blink();
+		twice = (flag ? ((byte)1) : ((byte)0));
+		goto IL_064a;
+		IL_04b4:
+		GameType gameType = App.GameType;
+		game5 = Game;
+		string text7;
+		if (gameType == GameType.RPGMode)
+		{
+			string text4 = damage.ToString();
+			if (num5 <= num4)
+			{
+				string text5 = "CRIT -" + text4;
+				text3 = text5;
+				g = 0.5f;
+				b = 0.25f;
+				goto IL_0549;
+			}
+			string text6 = "-" + text4;
+			text7 = text6;
+		}
+		else
+		{
+			string text8 = text + " " + WeaponName;
+			text7 = text8;
+		}
+		text3 = text7;
+		g = 0f;
+		b = 0f;
+		goto IL_0549;
+		IL_064a:
+		if (__Rewind.Opaque<byte>("__load1((local103 + 60L))") != 0 || __Rewind.Opaque<byte>("__load1((local103 + 61L))") != 0)
+		{
+			Game.SlowMo(twice != 0);
+		}
+	}
+
+	protected void AddForce(Rigidbody body, Vector2 force, Vector2 position, float time)
+	{
+		StopCoroutine("StartForce");
+		StartCoroutine(AddForceCoroutine(body, force, position, time));
+	}
+
+	protected void EnableCollision(Collider col1, Collider col2, float delay)
+	{
+		StopCoroutine("StartForce");
+		StartCoroutine(EnableCollisionCoroutine(col1, col2, delay));
+	}
+
+	private IEnumerator AddForceCoroutine(Rigidbody body, Vector2 force, Vector2 position, float time)
+	{
+		float startTme = Time.time;
+		while (Time.time - startTme < time)
+		{
+			Vector3 force2 = new Vector3(force.x, force.y);
+			Vector3 position2 = new Vector3(position.x, position.y);
+			body.AddForceAtPosition(force2, position2);
+			yield return new WaitForFixedUpdate();
+		}
+	}
+
+	[IteratorStateMachine(typeof(RewindIterator_EnableCollisionCoroutine_42))]
+	private IEnumerator EnableCollisionCoroutine(Collider col1, Collider col2, float delay)
+	{
+		//yield-return decompiler failed: Unable to find 'return true' for yield return
+		RewindIterator_EnableCollisionCoroutine_42 obj = new RewindIterator_EnableCollisionCoroutine_42(0);
+		obj.col1 = col1;
+		obj.col2 = col2;
+		obj.delay = delay;
+		return obj;
+	}
+}
+

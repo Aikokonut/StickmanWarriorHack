@@ -1,0 +1,620 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
+using Unity.IL2CPP.Metadata;
+
+namespace VG.Utilites
+{
+	public class Listeners<TListener> where TListener : IListener
+	{
+		[Serializable]
+		[CompilerGenerated]
+		private sealed class __c
+		{
+			public static readonly __c __9_ef16a332b11a;
+
+			public static Func<KeyValuePair<Type, HashSet<TListener>>, Type> __9__4_0;
+
+			public static Func<KeyValuePair<Type, HashSet<TListener>>, int> __9__4_1;
+
+			static __c()
+			{
+				__c obj = (__c)FormatterServices.GetUninitializedObject(typeof(__c));
+				__9_ef16a332b11a = obj;
+			}
+
+			internal Type get_Count__b__4_0(KeyValuePair<Type, HashSet<TListener>> pair)
+			{
+				__Rewind.Note("3 part(s) of this method were not recovered: Frame value used as data (%357 Add); runtime helper Memcpy not translated; Frame value used as data (%501 Add)");
+				long bits = 0L;
+				__Rewind.Effect("__Memcpy(__frame(), &__frame().key, sizeof(Type))");
+				return __Rewind.Reference<Type>(bits);
+			}
+
+			internal int get_Count__b__4_1(KeyValuePair<Type, HashSet<TListener>> pair)
+			{
+				__Rewind.Note("4 part(s) of this method were not recovered: Frame value used as data (%358 Add); runtime helper Memcpy not translated; Frame value used as data (%504 Add); load: address without a typed base");
+				long num = 0L;
+				__Rewind.Effect("__Memcpy(__frame(), &__frame().value, sizeof(HashSet<TListener>))");
+				return __Rewind.Opaque<int>("__load4((local2 + 32L))");
+			}
+		}
+
+		private readonly Dictionary<Type, HashSet<TListener>> _dictionary = new Dictionary<Type, HashSet<TListener>>();
+
+		private readonly Dictionary<Type, List<TListener>> _add = new Dictionary<Type, List<TListener>>();
+
+		private readonly Dictionary<Type, List<TListener>> _remove = new Dictionary<Type, List<TListener>>();
+
+		private Type _busy;
+
+		public unsafe IReadOnlyDictionary<Type, int> Count
+		{
+			get
+			{
+				__Rewind.Note("10 part(s) of this method were not recovered: Rgctx value used as data (%813 Load); Rgctx value used as data (%968 Load); load: address without a typed base; runtime helper ObjectNew not translated");
+				Dictionary<Type, HashSet<TListener>> dictionary = _dictionary;
+				Func<KeyValuePair<Type, HashSet<TListener>>, Type> func = __c.__9__4_0;
+				Func<KeyValuePair<Type, HashSet<TListener>>, Type> keySelector;
+				if (func == null)
+				{
+					if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+					{
+						long num = __Rewind.Opaque<long>("__rgctx()");
+					}
+					else
+					{
+						long num = __Rewind.Opaque<long>("__rgctx()");
+					}
+					__c obj = __c.__9_ef16a332b11a;
+					long bits = __Rewind.Opaque<long>("__ObjectNew(__load8((m0 + 24L)))");
+					__Rewind.Opaque<Func<KeyValuePair<Type, HashSet<TListener>>, Type>>("__receiver(t8)")..ctor((object)obj, (IntPtr)(nint)__ldftn(__c.get_Count__b__4_0));
+					__c.__9__4_0 = __Rewind.Reference<Func<KeyValuePair<Type, HashSet<TListener>>, Type>>(bits);
+					keySelector = __Rewind.Reference<Func<KeyValuePair<Type, HashSet<TListener>>, Type>>(bits);
+				}
+				else
+				{
+					keySelector = func;
+				}
+				Func<KeyValuePair<Type, HashSet<TListener>>, int> func2 = __c.__9__4_1;
+				Func<KeyValuePair<Type, HashSet<TListener>>, int> elementSelector;
+				if (func2 == null)
+				{
+					if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+					{
+						long num2 = __Rewind.Opaque<long>("__rgctx()");
+					}
+					else
+					{
+						long num2 = __Rewind.Opaque<long>("__rgctx()");
+					}
+					__c obj2 = __c.__9_ef16a332b11a;
+					long bits2 = __Rewind.Opaque<long>("__ObjectNew(__load8((m2 + 56L)))");
+					__Rewind.Opaque<Func<KeyValuePair<Type, HashSet<TListener>>, int>>("__receiver(t11)")..ctor((object)obj2, (IntPtr)(nint)__ldftn(__c.get_Count__b__4_1));
+					__c.__9__4_1 = __Rewind.Reference<Func<KeyValuePair<Type, HashSet<TListener>>, int>>(bits2);
+					elementSelector = __Rewind.Reference<Func<KeyValuePair<Type, HashSet<TListener>>, int>>(bits2);
+				}
+				else
+				{
+					elementSelector = func2;
+				}
+				return (IReadOnlyDictionary<Type, int>)((IEnumerable<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>)dictionary).ToDictionary((Func<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType, Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>)(object)keySelector, (Func<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType, Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>)(object)elementSelector);
+			}
+		}
+
+		public void Add(TListener listener)
+		{
+			//IL_00c5: Expected I, but got I8
+			__Rewind.Note("29 part(s) of this method were not recovered: Klass value used as data (%249 Load); Klass value used as data (%94 Load); load: address without a typed base; Alloca value used as data (%267 Sub)");
+			RuntimeTypeHandle handle = default;
+			long num = 0L;
+			long num2 = 0L;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num3 = __Rewind.Opaque<long>("__klass()");
+				long num4 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num3 = __Rewind.Opaque<long>("__klass()");
+				long num4 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			ulong num5 = (uint)__Rewind.Opaque<int>("__load4((m0 + 252L))");
+			ulong num6 = (num5 + 15L) & 0x1FFFFFFF0L;
+			ulong num7 = (ulong)__Rewind.Opaque<long>("__alloca()") - num6;
+			ulong num8 = num7 - num6;
+			long num9 = (long)num8;
+			handle.value = (nint)__Rewind.Opaque<long>("__load8((m1 + 96L))");
+			Type typeFromHandle = Type.GetTypeFromHandle(handle);
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num10 = __Rewind.Opaque<long>("__klass()");
+				long num11 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num10 = __Rewind.Opaque<long>("__klass()");
+				long num11 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m3 + 112L)), __alloca(), ((__load4((m2 + 40L)) < 0) ? __sharedarg() : __frame()))");
+			if (num != 0L)
+			{
+				long num12 = __Rewind.Opaque<long>("__load8(local18)");
+				long num13 = (long)num5;
+				long num14 = __Rewind.Opaque<long>("__call_indirect(__load8((t19 + 2120L)), local18, __load8((t19 + 2128L)), 0L, 0L)");
+				if (num14 != 0L)
+				{
+					if ((int)__Rewind.Opaque<long>("__load8((t22 + 24L))") < 1)
+					{
+						return;
+					}
+					long num15 = num14 + 32L;
+					long num16 = num15;
+					long num17 = 0L;
+					long num18 = num15;
+					while (true)
+					{
+						long bits = __Rewind.Opaque<long>("__load8((m5 + (m4 << 3)))");
+						long num20;
+						if (__Rewind.Reference<Type>(bits) != typeFromHandle)
+						{
+							if ((object)typeFromHandle == null)
+							{
+								break;
+							}
+							if (typeFromHandle.IsAssignableFrom(__Rewind.Reference<Type>(bits)))
+							{
+								long num19 = ((!typeof(TListener).IsValueType) ? __Rewind.Opaque<long>("__frame()") : num2);
+								__Rewind.Effect("__Memcpy(t13, t27, local20)");
+								long bits2;
+								if (!typeof(TListener).IsValueType)
+								{
+									bits2 = __Rewind.Opaque<long>("__load8(t13)");
+								}
+								else
+								{
+									__Rewind.Effect("__Memcpy(local15, t27, local20)");
+									bits2 = num9;
+								}
+								Add(__Rewind.Reference<Type>(bits), __Rewind.Reference<TListener>(bits2));
+								num20 = num16;
+							}
+							else
+							{
+								num20 = num18;
+							}
+						}
+						else
+						{
+							num20 = num18;
+						}
+						long num21 = num17 + 1L;
+						if (num21 >= __Rewind.Opaque<int>("__load4((t22 + 24L))"))
+						{
+							return;
+						}
+						num17 = num21;
+						num18 = num20;
+					}
+				}
+			}
+			throw new NullReferenceException();
+		}
+
+		public void Add(IEnumerable<TListener> listeners)
+		{
+			__Rewind.Note("9 part(s) of this method were not recovered: Alloca value used as data (%394 Sub); load: address without a typed base; VTable value used as data (%1847 Load); indirect call through Val");
+			long bits = 0L;
+			using IEnumerator<TListener> enumerator = listeners.GetEnumerator();
+			while (enumerator.MoveNext())
+			{
+				__Rewind.Effect("__alloca()");
+				__Rewind.Effect("__call_indirect(__load8((__vtable() + 16L)), __load8((__vtable() + 8L)), __vtable(), local49, __frame())");
+				if (typeof(TListener).IsValueType)
+				{
+					bits = __Rewind.Opaque<long>("__alloca()");
+				}
+				Add(__Rewind.Reference<TListener>(bits));
+			}
+		}
+
+		public void Remove(TListener listener)
+		{
+			__Rewind.Note("25 part(s) of this method were not recovered: Klass value used as data (%249 Load); Klass value used as data (%94 Load); load: address without a typed base; Alloca value used as data (%272 Sub)");
+			byte b = 0;
+			long num = 0L;
+			long num2 = 0L;
+			long num3;
+			long num4;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				num3 = __Rewind.Opaque<long>("__klass()");
+				num4 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				num3 = __Rewind.Opaque<long>("__klass()");
+				num4 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			ulong num5 = (uint)__Rewind.Opaque<int>("__load4((m0 + 252L))");
+			ulong num6 = (num5 + 15L) & 0x1FFFFFFF0L;
+			ulong num7 = (ulong)__Rewind.Opaque<long>("__alloca()") - num6;
+			ulong num8 = num7 - num6;
+			long num9 = (long)num8;
+			if ((b & 1) == 0)
+			{
+				long num10 = __Rewind.Opaque<long>("__klass()");
+				long num11 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num10 = num3;
+				long num11 = num4;
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(m0, __load8((m4 + 112L)), __alloca(), ((__load4((m3 + 40L)) < 0) ? __sharedarg() : __frame()))");
+			if (num != 0L)
+			{
+				long num12 = __Rewind.Opaque<long>("__load8(local15)");
+				long num13 = (long)num5;
+				long num14 = __Rewind.Opaque<long>("__call_indirect(__load8((t16 + 2120L)), local15, __load8((t16 + 2128L)), 0L, 0L)");
+				if (num14 != 0L)
+				{
+					if ((int)__Rewind.Opaque<long>("__load8((t19 + 24L))") < 1)
+					{
+						return;
+					}
+					long num15 = num14 + 32L;
+					long num16 = 0L;
+					while (true)
+					{
+						long bits = __Rewind.Opaque<long>("__load8((local20 + (m5 << 3)))");
+						long num17 = ((!typeof(TListener).IsValueType) ? __Rewind.Opaque<long>("__frame()") : num2);
+						__Rewind.Effect("__Memcpy(t12, t23, local17)");
+						long bits2;
+						if (!typeof(TListener).IsValueType)
+						{
+							bits2 = __Rewind.Opaque<long>("__load8(t12)");
+						}
+						else
+						{
+							__Rewind.Effect("__Memcpy(local14, t23, local17)");
+							bits2 = num9;
+						}
+						Remove(__Rewind.Reference<Type>(bits), __Rewind.Reference<TListener>(bits2));
+						long num18 = num16 + 1L;
+						if (num18 >= __Rewind.Opaque<int>("__load4((t19 + 24L))"))
+						{
+							break;
+						}
+						num16 = num18;
+					}
+					return;
+				}
+			}
+			throw new NullReferenceException();
+		}
+
+		public void Remove(IEnumerable<TListener> listeners)
+		{
+			__Rewind.Note("9 part(s) of this method were not recovered: Alloca value used as data (%394 Sub); load: address without a typed base; VTable value used as data (%1847 Load); indirect call through Val");
+			long bits = 0L;
+			using IEnumerator<TListener> enumerator = listeners.GetEnumerator();
+			while (enumerator.MoveNext())
+			{
+				__Rewind.Effect("__alloca()");
+				__Rewind.Effect("__call_indirect(__load8((__vtable() + 16L)), __load8((__vtable() + 8L)), __vtable(), local49, __frame())");
+				if (typeof(TListener).IsValueType)
+				{
+					bits = __Rewind.Opaque<long>("__alloca()");
+				}
+				Remove(__Rewind.Reference<TListener>(bits));
+			}
+		}
+
+		public unsafe void ForEach<T>(Action<T> action) where T : TListener
+		{
+			//IL_05fd: Expected I4, but got Obj
+			//IL_0810: Expected I4, but got Obj
+			__Rewind.Note("64 part(s) of this method were not recovered: Frame value used as data (%64 Add); load: address without a typed base; runtime helper Memset not translated; return buffer location not recovered");
+			Exception ex = null;
+			long num = 0L;
+			long num2 = 0L;
+			long num3 = System.Runtime.CompilerServices.Unsafe.SizeOf<List<TListener>.Enumerator>();
+			long num4;
+			int num5;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				num4 = __Rewind.Opaque<long>("__rgctx()");
+				num5 = System.Runtime.CompilerServices.Unsafe.SizeOf<HashSet<TListener>.Enumerator>();
+			}
+			else
+			{
+				num4 = __Rewind.Opaque<long>("__rgctx()");
+				num5 = System.Runtime.CompilerServices.Unsafe.SizeOf<HashSet<TListener>.Enumerator>();
+			}
+			long num6 = __Rewind.Opaque<long>("__frame()") - (((long)(uint)(num5 + 16) + 15L) & 0x1FFFFFFF0L);
+			if (((ushort)__Rewind.Opaque<short>("__load2((__load8((m0 + 288L)) + 309L))") & 1) == 0)
+			{
+				long num7 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num7 = num4;
+			}
+			long num8 = __Rewind.Opaque<long>("__frame()") - (((long)(uint)(num5 + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m0 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L);
+			if (((ushort)__Rewind.Opaque<short>("__load2((__load8((m2 + 288L)) + 309L))") & 1) == 0)
+			{
+			}
+			long num9 = __Rewind.Opaque<long>("__frame()") - (((long)(uint)(num5 + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m0 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m2 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L);
+			long num10 = (System.Runtime.CompilerServices.Unsafe.SizeOf<HashSet<TListener>.Enumerator>() + 15) & 0x1FFFFFFF0L;
+			ulong num11 = (ulong)(__Rewind.Opaque<long>("__frame()") - (((long)(uint)(num5 + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m0 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m2 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<T>() + 15) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<TListener>() + 15) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<TListener>() + 15) & 0x1FFFFFFF0L) - num10);
+			long num12 = (num3 + 15L) & 0x1FFFFFFF0L;
+			ulong num13 = num11 - (ulong)num12;
+			long num14 = (long)num13;
+			ulong num15 = num13 - (ulong)num10;
+			long num16 = (long)num15;
+			__Rewind.Effect("__Memset(t30, 0L, sizeof(Enumerator))");
+			ulong num17 = num15 - (ulong)num12;
+			long num18 = (long)num17;
+			__Rewind.Effect("__Memset(t32, 0L, local20)");
+			if (action == null)
+			{
+				return;
+			}
+			Type typeFromHandle = typeof(T);
+			if (!_dictionary.ContainsKey(typeFromHandle))
+			{
+				return;
+			}
+			_busy = typeFromHandle;
+			_ = _dictionary[typeFromHandle];
+			__Rewind.Opaque<HashSet<TListener>>("__receiver(local35)").GetEnumerator();
+			__Rewind.Effect("__Memcpy(local31, t26, sizeof(Enumerator))");
+			ex = null;
+			Exception ex3;
+			int num21;
+			while (true)
+			{
+				try
+				{
+					if (((HashSet<TListener>.Enumerator*)(&num16))->MoveNext())
+					{
+						__Rewind.Effect("__Memcpy((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), &local31._current, sizeof(TListener))");
+						__Rewind.Effect("__Memcpy(((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), (((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), sizeof(TListener))");
+						long num19 = __Rewind.Opaque<long>("__Box(__klass(), ((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)))");
+						long num20 = __Rewind.Opaque<long>("__UnboxAny(t37, __klass(), ((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)))");
+						long bits = (typeof(T).IsValueType ? num20 : __Rewind.Opaque<long>("__load8(t38)"));
+						action(__Rewind.Reference<T>(bits));
+						continue;
+					}
+				}
+				catch (Exception ex2)
+				{
+					ex = ex2;
+					ex3 = ex2;
+					num21 = 0;
+					break;
+				}
+				ex3 = null;
+				num21 = 6;
+				break;
+			}
+			Listeners<TListener> listeners = this;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num22 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num22 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m7 + 248L)), local21, local31)");
+			Exception ex8;
+			if (ex3 == null)
+			{
+				if (num21 != 6 && num21 != 0)
+				{
+					return;
+				}
+				listeners._busy = null;
+				_ = listeners._add[typeFromHandle];
+				__Rewind.Opaque<List<TListener>>("__receiver(local35)").GetEnumerator();
+				__Rewind.Effect("__Memcpy(local33, local29, local20)");
+				ex = null;
+				Exception ex5;
+				Listeners<TListener> listeners2;
+				int num23;
+				while (true)
+				{
+					try
+					{
+						if (((List<TListener>.Enumerator*)(&num18))->MoveNext())
+						{
+							__Rewind.Effect("__Memcpy((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), &local33._current, sizeof(TListener))");
+							_ = listeners._dictionary[typeFromHandle];
+							__Rewind.Effect("__Memcpy(((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), (((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), sizeof(TListener))");
+							ulong bits2 = (ulong)(typeof(TListener).IsValueType ? (__Rewind.Opaque<long>("__frame()") - (((long)(uint)(num5 + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m0 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m2 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<T>() + 15) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<TListener>() + 15) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<TListener>() + 15) & 0x1FFFFFFF0L)) : __Rewind.Opaque<long>("__load8(((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)))"));
+							__Rewind.Opaque<HashSet<TListener>>("__receiver(local42)").Add(__Rewind.Reference<TListener>((long)bits2));
+							continue;
+						}
+					}
+					catch (Exception ex4)
+					{
+						ex = ex4;
+						ex5 = ex4;
+						listeners2 = this;
+						num23 = 0;
+						break;
+					}
+					ex5 = null;
+					listeners2 = listeners;
+					num23 = 9;
+					break;
+				}
+				if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+				{
+					long num24 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				else
+				{
+					long num24 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m12 + 328L)), local22, local33)");
+				if (ex5 == null)
+				{
+					if (num23 != 9 && num23 != 0)
+					{
+						return;
+					}
+					__Rewind.Effect("__store4(__address(__reference_arithmetic((local35 + 28L))), (__load4(__address(__reference_arithmetic((local35 + 28L)))) + 1))");
+					long num25 = __Rewind.Opaque<long>("__native_0xA9C708(&RuntimeHelpers.IsReferenceOrContainsReferences, 0d, 0L, 0d, 0L, 0d, 0L, 0d)");
+					if (((int)num25 & 1) != 0)
+					{
+						string message = ex._message;
+						ex._message = null;
+						if ((nint)message >= 1)
+						{
+							Array.Clear((Array)(object)ex._className, 0, (int)message);
+						}
+					}
+					else
+					{
+						ex._message = null;
+					}
+					_ = listeners2._remove[typeFromHandle];
+					__Rewind.Opaque<List<TListener>>("__receiver(local35)").GetEnumerator();
+					__Rewind.Effect("__Memcpy(local33, local29, local20)");
+					ex = null;
+					Exception ex7;
+					int num26;
+					while (true)
+					{
+						try
+						{
+							if (((List<TListener>.Enumerator*)(&num18))->MoveNext())
+							{
+								__Rewind.Effect("__Memcpy((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), &local33._current, sizeof(TListener))");
+								_ = listeners2._dictionary[typeFromHandle];
+								__Rewind.Effect("__Memcpy(((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), (((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)), sizeof(TListener))");
+								ulong bits3 = (ulong)(typeof(TListener).IsValueType ? (__Rewind.Opaque<long>("__frame()") - (((long)(uint)(num5 + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m0 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - (((long)(uint)(__Rewind.Opaque<int>("__load4((__load8((m2 + 288L)) + 252L))") + 16) + 15L) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<T>() + 15) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<TListener>() + 15) & 0x1FFFFFFF0L) - ((System.Runtime.CompilerServices.Unsafe.SizeOf<TListener>() + 15) & 0x1FFFFFFF0L)) : __Rewind.Opaque<long>("__load8(((((((__frame() - ((conv.u8((m1 + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m0 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((conv.u8((__load4((__load8((m2 + 288L)) + 252L)) + 16)) + 15L) & 8589934576L)) - ((sizeof(T) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)) - ((sizeof(TListener) + 15) & 8589934576L)))"));
+								__Rewind.Opaque<HashSet<TListener>>("__receiver(local47)").Remove(__Rewind.Reference<TListener>((long)bits3));
+								continue;
+							}
+						}
+						catch (Exception ex6)
+						{
+							ex = ex6;
+							ex7 = ex6;
+							num26 = 0;
+							break;
+						}
+						ex7 = null;
+						num26 = 12;
+						break;
+					}
+					if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+					{
+						long num27 = __Rewind.Opaque<long>("__rgctx()");
+					}
+					else
+					{
+						long num27 = __Rewind.Opaque<long>("__rgctx()");
+					}
+					__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m16 + 328L)), local24, local33)");
+					if (ex7 == null)
+					{
+						if (num26 != 12 && num26 != 0)
+						{
+							return;
+						}
+						__Rewind.Effect("__store4(__address(__reference_arithmetic((local35 + 28L))), (__load4(__address(__reference_arithmetic((local35 + 28L)))) + 1))");
+						long num28 = __Rewind.Opaque<long>("__native_0xA9C708(&RuntimeHelpers.IsReferenceOrContainsReferences, 0d, 0L, 0d, 0L, 0d, 0L, 0d)");
+						if (((int)num28 & 1) != 0)
+						{
+							string message2 = ex._message;
+							ex._message = null;
+							if ((nint)message2 >= 1)
+							{
+								Array.Clear((Array)(object)ex._className, 0, (int)message2);
+							}
+						}
+						else
+						{
+							ex._message = null;
+						}
+						return;
+					}
+					throw ex7;
+				}
+				ex8 = ex5;
+			}
+			else
+			{
+				ex8 = ex3;
+			}
+			throw ex8;
+		}
+
+		private void Add(Type type, TListener listener)
+		{
+			__Rewind.Note("4 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on; SharedPassed value used as data (%2691 Phi); SharedPassed value used as data (%3170 Phi)");
+			long num = 0L;
+			if (!_dictionary.ContainsKey(type))
+			{
+				Dictionary<Type, HashSet<TListener>> dictionary = _dictionary;
+				HashSet<TListener> value = new HashSet<TListener>();
+				dictionary.Add(type, value);
+				Dictionary<Type, List<TListener>> add = _add;
+				List<TListener> value2 = new List<TListener>();
+				add.Add(type, value2);
+				Dictionary<Type, List<TListener>> remove = _remove;
+				List<TListener> value3 = new List<TListener>();
+				remove.Add(type, value3);
+			}
+			if (_busy == type)
+			{
+				_ = _add[type];
+				if (!typeof(TListener).IsValueType)
+				{
+				}
+				__Rewind.Opaque<List<TListener>>("__receiver(local7)").Add(__Rewind.Opaque<TListener>("__sharedpassed()"));
+			}
+			else
+			{
+				_ = _dictionary[type];
+				if (!typeof(TListener).IsValueType)
+				{
+				}
+				__Rewind.Opaque<HashSet<TListener>>("__receiver(local7)").Add(__Rewind.Opaque<TListener>("__sharedpassed()"));
+			}
+		}
+
+		private void Remove(Type type, TListener listener)
+		{
+			__Rewind.Note("4 part(s) of this method were not recovered: an instance method called on an object of a type it cannot be called on; SharedPassed value used as data (%892 Phi); SharedPassed value used as data (%1371 Phi)");
+			long num = 0L;
+			if (!_dictionary.ContainsKey(type))
+			{
+				return;
+			}
+			if (_busy == type)
+			{
+				_ = _remove[type];
+				if (!typeof(TListener).IsValueType)
+				{
+				}
+				__Rewind.Opaque<List<TListener>>("__receiver(local1)").Add(__Rewind.Opaque<TListener>("__sharedpassed()"));
+			}
+			else
+			{
+				_ = _dictionary[type];
+				if (!typeof(TListener).IsValueType)
+				{
+				}
+				__Rewind.Opaque<HashSet<TListener>>("__receiver(local1)").Remove(__Rewind.Opaque<TListener>("__sharedpassed()"));
+			}
+		}
+	}
+}

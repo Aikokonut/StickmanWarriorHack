@@ -1,0 +1,467 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using Unity.IL2CPP.Metadata;
+using UnityEngine;
+
+namespace VG.Utilites
+{
+	public abstract class BaseGameObjectsPool<T, TCollection> : IEnumerable<T>, IEnumerable where T : Component where TCollection : ICollection<T>, new()
+	{
+		protected readonly TCollection _active;
+
+		protected readonly Queue<T> _disabled;
+
+		public T Prefab { get; }
+
+		public int MaxSize { get; }
+
+		public int Count
+		{
+			get
+			{
+				__Rewind.Note("14 part(s) of this method were not recovered: Rgctx value used as data (%230 Load); Rgctx value used as data (%67 Load); load: address without a typed base; runtime helper GetInstanceFieldDataPointer not translated");
+				int result = 0;
+				if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+				{
+					long num = __Rewind.Opaque<long>("__rgctx()");
+				}
+				else
+				{
+					long num = __Rewind.Opaque<long>("__rgctx()");
+				}
+				long num2 = __Rewind.Opaque<long>("__GetInstanceFieldDataPointer(this, (__load8((__load8((m0 + 16L)) + 128L)) + 64L))");
+				__Rewind.Effect("__Memcpy(__alloca(), t4, sizeof(TCollection))");
+				if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+				{
+					long num3 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				else
+				{
+					long num3 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m1 + 72L)), __alloca(), __alloca())");
+				return result;
+			}
+		}
+
+		public BaseGameObjectsPool(T prefab, int initSize = 0, int maxSize = 2147483647)
+		{
+			TCollection active = default;
+			new TCollection();
+			_active = active;
+			_disabled = new Queue<T>();
+			if (!(prefab == null))
+			{
+				Prefab = prefab;
+				T prefab2 = Prefab;
+				prefab2.gameObject.SetActive(value: false);
+				MaxSize = ((1 >= maxSize) ? 1 : maxSize);
+				Init(initSize);
+				return;
+			}
+			NullReferenceException ex = new NullReferenceException();
+			throw ex;
+		}
+
+		public IEnumerator<T> GetEnumerator()
+		{
+			__Rewind.Note("14 part(s) of this method were not recovered: Rgctx value used as data (%230 Load); Rgctx value used as data (%67 Load); load: address without a typed base; runtime helper GetInstanceFieldDataPointer not translated");
+			long bits = 0L;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num = __Rewind.Opaque<long>("__rgctx()");
+			}
+			long num2 = __Rewind.Opaque<long>("__GetInstanceFieldDataPointer(this, (__load8((__load8((m0 + 16L)) + 128L)) + 64L))");
+			__Rewind.Effect("__Memcpy(__alloca(), t4, sizeof(TCollection))");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num3 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num3 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m1 + 88L)), __alloca(), __alloca())");
+			return __Rewind.Reference<IEnumerator<T>>(bits);
+		}
+
+		IEnumerator IEnumerable.GetEnumerator()
+		{
+			return GetEnumerator();
+		}
+
+		public T Get(Vector3 position, Quaternion rotation, Transform parent, Action<T> initAction = null)
+		{
+			//IL_023a: Expected I8, but got Obj
+			__Rewind.Note("31 part(s) of this method were not recovered: Alloca value used as data (%360 Sub); load: address without a typed base; Klass value used as data (%338 Load); Klass value used as data (%175 Load)");
+			byte b = 0;
+			long num = 0L;
+			long num2 = (((__Rewind.Opaque<int>("__undefined()") & 1) != 0) ? __Rewind.Opaque<long>("__klass()") : __Rewind.Opaque<long>("__klass()"));
+			if ((b & 1) == 0)
+			{
+				long num3 = __Rewind.Opaque<long>("__klass()");
+			}
+			else
+			{
+				long num3 = num2;
+			}
+			ulong num4 = (ulong)(__Rewind.Opaque<long>("__alloca()") - (((long)(uint)(__Rewind.Opaque<int>("__load4((m0 + 252L))") + 16) + 15L) & 0x1FFFFFFF0L));
+			ulong num5 = num4 - (ulong)(((long)(uint)(__Rewind.Opaque<int>("__load4((m2 + 252L))") + 16) + 15L) & 0x1FFFFFFF0L);
+			long num6 = (System.Runtime.CompilerServices.Unsafe.SizeOf<TCollection>() + 15) & 0x1FFFFFFF0L;
+			ulong num7 = num5 - (ulong)num6;
+			ulong num8 = num7 - (ulong)num6;
+			__Rewind.Effect("__Memset(t43, 0L, sizeof(TCollection))");
+			__Rewind.Effect("__Memcpy(t42, &this._active, sizeof(TCollection))");
+			__Rewind.Effect("__Memcpy(t43, &this._active, sizeof(TCollection))");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num9 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num9 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m3 + 72L)), __alloca(), t43)");
+			int num10 = (int)num;
+			T val;
+			if (num10 == MaxSize)
+			{
+				__Rewind.Effect("__Memcpy(t42, &this._active, sizeof(TCollection))");
+				long bits = __Rewind.Opaque<long>("__Box(__klass(), t42)");
+				((IEnumerable<T>)__Rewind.Reference<object>(bits)).First();
+				__Rewind.Effect("__Memcpy(t43, &this._active, sizeof(TCollection))");
+				if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+				{
+					long num11 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				else
+				{
+					long num11 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				long num12 = __Rewind.Opaque<long>("__load8((m4 + 128L))");
+				__Rewind.Effect("__RuntimeConstrainedCall(__klass(), t47, t39, t43)");
+				val = __Rewind.Reference<T>(num);
+			}
+			else if (_disabled.Count > 0)
+			{
+				_disabled.Dequeue();
+				val = __Rewind.Reference<T>(num);
+			}
+			else
+			{
+				T val2 = Instantiate(position, rotation, parent);
+				val = val2;
+			}
+			__Rewind.Effect("__Memcpy(t42, &this._active, sizeof(TCollection))");
+			__Rewind.Effect("__Memcpy(t43, &this._active, sizeof(TCollection))");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num13 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num13 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			long num14 = __Rewind.Opaque<long>("__load8((m6 + 160L))");
+			num = (long)val;
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), t49, t40, t43)");
+			val.gameObject.SetActive(value: true);
+			initAction?.Invoke(val);
+			AfterGet();
+			return val;
+		}
+
+		public T Get(Vector3 position, Quaternion rotation, bool keepParent = false, Action<T> initAction = null)
+		{
+			Transform parent2;
+			if (keepParent)
+			{
+				T prefab = Prefab;
+				Transform parent = prefab.transform.parent;
+				parent2 = parent;
+			}
+			else
+			{
+				parent2 = null;
+			}
+			return Get(position, rotation, parent2, initAction);
+		}
+
+		public T Get(Transform parent, Action<T> initAction = null)
+		{
+			T prefab = Prefab;
+			Vector3 position = prefab.transform.position;
+			T prefab2 = Prefab;
+			Quaternion rotation = prefab2.transform.rotation;
+			return Get(position, rotation, parent, initAction);
+		}
+
+		public T Get(bool keepParent = false, Action<T> initAction = null)
+		{
+			T prefab = Prefab;
+			Vector3 position = prefab.transform.position;
+			T prefab2 = Prefab;
+			Quaternion rotation = prefab2.transform.rotation;
+			Transform parent2;
+			if (keepParent)
+			{
+				T prefab3 = Prefab;
+				Transform parent = prefab3.transform.parent;
+				parent2 = parent;
+			}
+			else
+			{
+				parent2 = null;
+			}
+			return Get(position, rotation, parent2, initAction);
+		}
+
+		public void Put(T poolObject)
+		{
+			__Rewind.Note("14 part(s) of this method were not recovered: Rgctx value used as data (%237 Load); Rgctx value used as data (%74 Load); load: address without a typed base; runtime helper GetInstanceFieldDataPointer not translated");
+			byte b = 0;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num = __Rewind.Opaque<long>("__rgctx()");
+			}
+			long num2 = __Rewind.Opaque<long>("__GetInstanceFieldDataPointer(this, (__load8((__load8((m0 + 16L)) + 128L)) + 64L))");
+			__Rewind.Effect("__Memcpy(__alloca(), t4, sizeof(TCollection))");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num3 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num3 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			long num4 = __Rewind.Opaque<long>("__load8((m1 + 128L))");
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), t5, __alloca(), __alloca())");
+			if (b != 0)
+			{
+				poolObject.gameObject.SetActive(value: false);
+				_disabled.Enqueue(poolObject);
+			}
+		}
+
+		public void PutAll()
+		{
+			__Rewind.Note("18 part(s) of this method were not recovered: Alloca value used as data (%561 Sub); load: address without a typed base; Klass value used as data (%539 Load); Klass value used as data (%376 Load)");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num = __Rewind.Opaque<long>("__klass()");
+			}
+			else
+			{
+				long num = __Rewind.Opaque<long>("__klass()");
+			}
+			ulong num2 = (ulong)(__Rewind.Opaque<long>("__alloca()") - (((long)(uint)(__Rewind.Opaque<int>("__load4((m0 + 252L))") + 16) + 15L) & 0x1FFFFFFF0L));
+			Exception ex = null;
+			ulong num3 = num2 - (ulong)((System.Runtime.CompilerServices.Unsafe.SizeOf<TCollection>() + 15) & 0x1FFFFFFF0L);
+			__Rewind.Effect("__Memset(t51, 0L, sizeof(TCollection))");
+			__Rewind.Effect("__Memcpy(t51, &this._active, sizeof(TCollection))");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num4 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num4 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m1 + 88L)), __alloca(), t51)");
+			Exception ex2 = null;
+			ex = ex2;
+			Exception ex4;
+			while (true)
+			{
+				try
+				{
+					if (((IEnumerator)ex).MoveNext())
+					{
+						T current = ((IEnumerator<T>)ex).Current;
+						current.gameObject.SetActive(value: false);
+						_disabled.Enqueue(current);
+						continue;
+					}
+				}
+				catch (Exception ex3)
+				{
+					ex2 = ex3;
+					ex4 = ex3;
+					break;
+				}
+				ex4 = null;
+				break;
+			}
+			((IDisposable)ex)?.Dispose();
+			if (ex4 == null)
+			{
+				__Rewind.Effect("__Memcpy(t51, &this._active, sizeof(TCollection))");
+				if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+				{
+					long num5 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				else
+				{
+					long num5 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m47 + 216L)), t49, t51)");
+				return;
+			}
+			throw ex4;
+		}
+
+		public unsafe void DestroyAll()
+		{
+			//IL_01a9: Expected I8, but got VT
+			__Rewind.Note("29 part(s) of this method were not recovered: Alloca value used as data (%708 Sub); load: address without a typed base; Klass value used as data (%686 Load); Klass value used as data (%523 Load)");
+			Exception ex = null;
+			long num = 0L;
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num2 = __Rewind.Opaque<long>("__klass()");
+			}
+			else
+			{
+				long num2 = __Rewind.Opaque<long>("__klass()");
+			}
+			ulong num3 = (ulong)(__Rewind.Opaque<long>("__alloca()") - (((long)(uint)(__Rewind.Opaque<int>("__load4((m0 + 252L))") + 16) + 15L) & 0x1FFFFFFF0L));
+			Exception ex2 = null;
+			ulong num4 = num3 - (ulong)((System.Runtime.CompilerServices.Unsafe.SizeOf<TCollection>() + 15) & 0x1FFFFFFF0L);
+			__Rewind.Effect("__Memset(t53, 0L, sizeof(TCollection))");
+			long num5 = 0L;
+			__Rewind.Effect("__Memcpy(t53, &this._active, sizeof(TCollection))");
+			if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+			{
+				long num6 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			else
+			{
+				long num6 = __Rewind.Opaque<long>("__rgctx()");
+			}
+			__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m1 + 88L)), __alloca(), t53)");
+			ex2 = ex;
+			ex = null;
+			Exception ex4;
+			while (true)
+			{
+				try
+				{
+					if (((IEnumerator)ex2).MoveNext())
+					{
+						UnityEngine.Object.Destroy(((IEnumerator<T>)ex2).Current);
+						continue;
+					}
+				}
+				catch (Exception ex3)
+				{
+					ex = ex3;
+					ex4 = ex3;
+					break;
+				}
+				ex4 = null;
+				break;
+			}
+			((IDisposable)ex2)?.Dispose();
+			if (ex4 == null)
+			{
+				__Rewind.Effect("__Memcpy(t53, &this._active, sizeof(TCollection))");
+				if ((__Rewind.Opaque<int>("__undefined()") & 1) == 0)
+				{
+					long num7 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				else
+				{
+					long num7 = __Rewind.Opaque<long>("__rgctx()");
+				}
+				__Rewind.Effect("__RuntimeConstrainedCall(__klass(), __load8((m47 + 216L)), t51, t53)");
+				_disabled.GetEnumerator();
+				ex = null;
+				Exception ex6;
+				int num8;
+				while (true)
+				{
+					__Rewind.Effect("__load8((__load8((__load8((local71 + 32L)) + 192L)) + 256L))");
+					try
+					{
+						if (((Queue<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>.Enumerator*)(&num5))->MoveNext())
+						{
+							long bits = (long)((Queue<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>.Enumerator*)(&num5))->Current;
+							UnityEngine.Object.Destroy(__Rewind.Reference<UnityEngine.Object>(bits));
+							continue;
+						}
+					}
+					catch (Exception ex5)
+					{
+						ex = ex5;
+						ex6 = ex5;
+						num8 = 0;
+						break;
+					}
+					ex6 = null;
+					num8 = 7;
+					break;
+				}
+				((Queue<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>.Enumerator*)(&num5))->Dispose();
+				if (ex6 == null)
+				{
+					if (num8 == 7 || num8 == 0)
+					{
+						long num9 = __Rewind.Opaque<long>("__GetInstanceFieldDataPointer(this, (__load8((__load8((__load8((__load8((local71 + 32L)) + 192L)) + 16L)) + 128L)) + 96L))");
+						__Rewind.Opaque<Queue<Unity.IL2CPP.Metadata.__Il2CppFullySharedGenericType>>("__receiver(__load8(t75))").Clear();
+					}
+					return;
+				}
+				throw ex6;
+			}
+			throw ex4;
+		}
+
+		protected virtual T Instantiate(Vector3 position, Quaternion rotation, Transform parent = null)
+		{
+			return UnityEngine.Object.Instantiate(Prefab, position, rotation, parent);
+		}
+
+		protected virtual void AfterGet()
+		{
+		}
+
+		private void Init(int initSize)
+		{
+			int maxSize = MaxSize;
+			int num = ((initSize >= maxSize) ? maxSize : initSize);
+			if (initSize < 0 || num < 1)
+			{
+				return;
+			}
+			int num2 = 0;
+			while (true)
+			{
+				T prefab = Prefab;
+				Vector3 position = prefab.transform.position;
+				T prefab2 = Prefab;
+				Quaternion rotation = prefab2.transform.rotation;
+				T prefab3 = Prefab;
+				Transform parent = prefab3.transform.parent;
+				T item = Instantiate(position, rotation, parent);
+				_disabled.Enqueue(item);
+				int num3 = num2 + 1;
+				if (num3 >= num)
+				{
+					break;
+				}
+				num2 = num3;
+			}
+		}
+	}
+}

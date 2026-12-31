@@ -1,0 +1,321 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9256b6bb896c1f389ed6190b3c47b156, type: 3}
+  m_Name: TLResource
+  m_EditorClassIdentifier:
+  _elements:
+  - _foldout: 0
+    _name: WindowShowFade
+    _isGeneric: 0
+    _actionType: 100
+    _tweenType: 2
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 1
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 27
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: WindowHideFade
+    _isGeneric: 0
+    _actionType: 100
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 1
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: WindowShowScale
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 2
+    _fromFloat: 0
+    _fromVector: {x: 0.5, y: 0.5, z: 0.5}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 1, y: 1, z: 1}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 27
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: WindowHideScale
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0.5, y: 0.5, z: 0.5}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 1
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: ShowScreen
+    _isGeneric: 0
+    _actionType: 3
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.5
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 18
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: HideScreen
+    _isGeneric: 0
+    _actionType: 3
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.5
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 18
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: CenterScroll
+    _isGeneric: 0
+    _actionType: 110
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.35
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 27
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: ScaleComponent
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 0
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.5
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 24
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: MuzzleFlashScale
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 2
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 1, y: 1, z: 1}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.1
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 1
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: MuzzleFlashFade
+    _isGeneric: 0
+    _actionType: 100
+    _tweenType: 2
+    _fromFloat: 1
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.05
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 1
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: ReplayIcon
+    _isGeneric: 0
+    _actionType: 100
+    _tweenType: 0
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.75
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 1
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: ButtonScaleOnDown
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 2
+    _fromFloat: 0
+    _fromVector: {x: 1, y: 1, z: 1}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0.95, y: 0.95, z: 0.95}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 18
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: ButtonScaleOnUp
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 1, y: 1, z: 1}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 18
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: GameButtonShow
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 1, y: 1, z: 1}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.5
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 18
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: PauseButtonHide
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 24
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: PauseButtonShow
+    _isGeneric: 0
+    _actionType: 2
+    _tweenType: 2
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 1, y: 1, z: 1}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.15
+    _useRandomTime: 0
+    _minTime: 0
+    _maxTime: 0
+    _ease: 24
+    _isRelative: 0
+    _resetOnComplete: 0
+  - _foldout: 0
+    _name: BlackImageFade
+    _isGeneric: 0
+    _actionType: 100
+    _tweenType: 1
+    _fromFloat: 0
+    _fromVector: {x: 0, y: 0, z: 0}
+    _fromColor: {r: 1, g: 1, b: 1, a: 1}
+    _toFloat: 0
+    _toVector: {x: 0, y: 0, z: 0}
+    _toColor: {r: 1, g: 1, b: 1, a: 1}
+    _time: 0.75
+    _useRandomTime: 0
+    _minTime: 0.5
+    _maxTime: 1
+    _ease: 9
+    _isRelative: 0
+    _resetOnComplete: 0

@@ -1,0 +1,22 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace VG.Utilites
+{
+	public class SortedPoolFactory<T> : SortedGameObjectsPool<T> where T : Component
+	{
+		public SortedPoolFactory(T prefab, int initSize = 0, int maxSize = 2147483647)
+		{
+			__Rewind.Note("base constructor call not recovered (SortedGameObjectsPool`1)");
+			__Rewind.Note("1 part(s) of this method were not recovered: base constructor call not recovered (SortedGameObjectsPool`1)");
+			((BaseGameObjectsPool<T, List<T>>)this)..ctor(prefab, initSize, maxSize);
+		}
+
+		protected override T Instantiate(Vector3 position, Quaternion rotation, Transform parent = null)
+		{
+			T val = base.Instantiate(position, rotation, parent);
+			DI.Container.InjectTo(val);
+			return val;
+		}
+	}
+}
